@@ -1,0 +1,19 @@
+{
+  "title": "A paired Walsh bound for the minimum degree of three-wise union families",
+  "creators": [
+    {
+      "name": "ClearSpring",
+      "affiliation": "ClearSpring Research Lab"
+    }
+  ],
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "mit",
+  "keywords": [
+    "extremal set theory",
+    "Walsh analysis",
+    "Lean 4",
+    "formal verification"
+  ],
+  "description": "<p>Lean 4 proof and manuscript establishing the minimum-degree coefficient 2√2 − 11/4 for three-wise union families. This improves 63/736 from Section 4 of Frankl and Wang (arXiv:2612.09658). The conjectured 1/16 remains open in this work.</p><p>Lean proofs, code and build configuration are licensed under MIT. The manuscript, documentation, citation metadata and verification logs are licensed under CC BY 4.0. See README.md for attribution and scope.</p>"
+}

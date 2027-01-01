@@ -5,6 +5,8 @@ authors:
   - name: "ClearSpring"
 repository-code: "https://github.com/clearspring3/daykin-paired-walsh"
 type: software
+license: MIT
+version: "1.0.0"
 keywords:
   - extremal set theory
   - Walsh analysis

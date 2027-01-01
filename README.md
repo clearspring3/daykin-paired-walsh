@@ -38,3 +38,12 @@ ClearSpring is the project attribution in this draft. An AI assistant contribute
 ## Statement audit
 
 [StatementCheck.lean](StatementCheck.lean) restates the problem on Fin n using an explicit point missed by each triple and a normalized count. It imports the theorem and checks that the theorem implies this independent formulation. This is a check of the translation, not a second proof. See [the audit](AUDIT.md) for scope.
+
+## Licensing
+
+Copyright © 2027 ClearSpring.
+
+- The Lean proofs, Python and shell scripts, and build configuration are available under the [MIT License](LICENSE-MIT.txt).
+- The manuscript, including its PDF and LaTeX source, documentation, citation metadata and verification logs are available under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0.txt).
+
+For attribution, credit ClearSpring, cite the work and version, link to the repository and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and indicate any changes.
