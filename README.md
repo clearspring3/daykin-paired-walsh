@@ -16,9 +16,9 @@ The proof imports only Mathlib. Use Lean 4.35.0 and the Mathlib revision in lake
 
     lake update
     lake exe cache get
-    lake env lean -j1 -DwarningAsError=true Daykin.lean
+    lake env bash verify.sh
 
-Alternatively run the last command with the absolute path of Daykin.lean from an existing Lake workspace with the pinned Mathlib revision. That is the replay method tested locally. Compare the two axiom reports with lean.log. Both use only propext, Classical.choice and Quot.sound.
+The local verification used the pinned Lean compiler with an existing Mathlib build at the revision specified in lakefile.toml. A fresh dependency download was not tested. Compare the two axiom reports with lean.log. Both use only propext, Classical.choice and Quot.sound.
 
 The compiled module was also replayed with leanchecker --verbose Daykin using the same toolchain. The replay exited successfully. To repeat, first build with lake build Daykin and then run lake env leanchecker --verbose Daykin.
 
@@ -34,3 +34,7 @@ The standard-library Python program checks 835 eligible increasing families thro
 To build the paper run pdflatex twice on paper.tex. The source uses mathpazo and microtype.
 
 ClearSpring is the project attribution in this draft. An AI assistant contributed to the argument, code, testing and writing. Independent review is welcome.
+
+## Statement audit
+
+[StatementCheck.lean](StatementCheck.lean) restates the problem on Fin n using an explicit point missed by each triple and a normalized count. It imports the theorem and checks that the theorem implies this independent formulation. This is a check of the translation, not a second proof. See [the audit](AUDIT.md) for scope.
