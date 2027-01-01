@@ -1,15 +1,12 @@
-# Scope of the priority search
+# Prior work correction for ClearSpring v1.0.0
 
-Search date 2027-01-01. The comparison is with a specific preprint. No assertion of worldwide priority is made.
+The priority search accompanying our January 1, 2027 release missed two earlier public contributions. The comparison with the 63/736 bound in Section 4 of [Frankl and Wang](https://arxiv.org/pdf/2612.09658) remains numerically correct. Our coefficient 2√2 − 11/4 should not be described as the best known or first improvement.
 
-## Closest sources found
+- On December 20, 2026, a [Lean4Human discussion](https://github.com/lean4human/L4H-20261215-013600-8DBC-DaykinThreeWiseUnionMinimumDegree/issues/2) presented the smaller coefficient 13/180 using two sections of the Boolean cube and Fourier moments. The author reports formal checks for the polynomial tests. This also anticipates part of the approach, although our paired inequality is expressed differently.
+- On December 28, 2026, [RosyStorm](https://github.com/RosyStorm/daykin-r3-verification/tree/e5f60f91c0d0c10fe140ee8bf80e67595fe34460) posted a proof of the sharp 1/16 bound with Lean source and a proof export. See the [formal target](https://github.com/RosyStorm/daykin-r3-verification/blob/e5f60f91c0d0c10fe140ee8bf80e67595fe34460/Lean/Target.lean). The covering assumption imposes no substantive restriction because an uncovered point has degree zero. On fewer than four points a covering family would admit a cover by at most three members.
 
-- [Frankl and Wang, The Minimum Degree of Four-wise Union Families](https://arxiv.org/abs/2612.09658), submitted 2026-12-06. Conjecture 1.4 gives the general problem. Their main result covers four members. [Section 4](https://arxiv.org/pdf/2612.09658#page=5) treats three members and obtains 63/736. We use their cubic Walsh observation and monotone coefficient control. The added step is to couple that moment to the corresponding one on a section, then sum a paired polynomial inequality.
-- [The Omega Institute, The three-wise union degree bound](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/SetFamilies/ThreeWiseDegree.html) records a Lean proof of the 63/736 result, attributed to Frankl and Wang. The existence of a formal proof of that earlier estimate precludes claiming the first such formal treatment.
-- The 1978 problem reference in the paper follows Frankl and Wang's bibliography. The original problem text was not independently inspected.
+Our result should be read as a short, self-contained formal argument for a weaker estimate. We make no priority claim. This correction concerns the literature comparison and leaves the theorem and proof in v1.0.0 unchanged.
 
-## Search coverage
+[RosyStorm's submission](https://github.com/lean4human/L4H-20261215-013600-8DBC-DaykinThreeWiseUnionMinimumDegree/pull/3) was merged on December 28. The [Lean4Human verification receipt](https://github.com/lean4human/L4H-20261215-013600-8DBC-DaykinThreeWiseUnionMinimumDegree/releases/tag/paper-proof-pr-3-c7b2ee799c2fbe3df8c56a2a88f90e658aaed4d6) records a verdict of “proved” with Lean kernel and NanoDa checks. The receipt's target digest matches the target linked above. The December 20 and December 28 contributions have different verification scopes.
 
-Web and arXiv search terms included Daykin minimum degree, three-wise union, 3-wise intersecting diversity, E2654, Fourier, Walsh, 63/736, 0.078427 and the radical expression. Searches included public repository and formalization pages. Uniform-family diversity theorems require care because this problem allows all ranks of the Boolean cube.
-
-No result found in this search matched the new coefficient for the same hypotheses. This search cannot rule out different terminology, an unpublished argument, recent unindexed work or a stronger theorem with a nonobvious implication. Before making a priority claim, seek independent review and check current citations and preprints again.
+Our initial search over web and arXiv results missed these GitHub discussions and proof artifacts. We apologize for the omission. The original [Zenodo archive](https://doi.org/10.5281/zenodo.25861717) is preserved as published. The current manuscript corrects the references and positioning.

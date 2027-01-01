@@ -1,12 +1,14 @@
 # A paired Walsh bound for the minimum degree of three-wise union families
 
+> **Prior work correction (January 1, 2027).** Our v1.0.0 literature review missed an earlier 13/180 estimate and RosyStorm’s formally verified sharp 1/16 result. [Read the correction and sources](PRIOR_ART.md).
+
 Research draft for mathematical review. Start with [the paper](paper.pdf) and the standalone [Lean proof](Daykin.lean).
 
 For every finite nonempty ground set of size n, if no three members of a family cover it, allowing repetitions, some point occurs in at most
 
     (2√2 − 11/4) · 2^n
 
-members. This improves the coefficient 63/736 from [Frankl and Wang, Section 4](https://arxiv.org/pdf/2612.09658). The conjectured coefficient 1/16 is smaller. Priority is unconfirmed. See [literature notes](PRIOR_ART.md).
+members. This improves the coefficient 63/736 from [Frankl and Wang, Section 4](https://arxiv.org/pdf/2612.09658). The value of this proof is its short paired Walsh argument. Stronger results predate this release.
 
 The argument pairs Walsh coefficients across one coordinate. The indicator of the section avoiding that coordinate has its own vanishing cubic moment. This controls a mixed term in the original spectrum. The theorem is independent of finite search results, numerical optimization and external size bounds.
 

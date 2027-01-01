@@ -18,8 +18,7 @@
 \begin{abstract}
 For a family of subsets of an $n$-element set in which no three members
 cover the ground set, we show that some point belongs to at most
-$(2\sqrt{2}-11/4)2^n$ members. This improves the coefficient $63/736$
-in the concluding remarks of Frankl and Wang. We pair Walsh coefficients
+$(2\sqrt{2}-11/4)2^n$ members. This estimate is weaker than the earlier sharp $1/16$ result of RosyStorm. We pair Walsh coefficients
 across a coordinate of minimum degree. The section omitting this coordinate
 supplies a second vanishing cubic moment, giving a bound that depends
 only on the density and minimum degree. The proof works for every $n\ge1$
@@ -41,12 +40,20 @@ Then
 Daykin's conjectured coefficient in this case is $1/16$ \cite{D,FW}.
 For $n\ge4$ the family meeting a fixed four-set in at most one point
 attains $1/16$. Indeed three members miss a point of the four-set, and
-each of its points has degree $2^{n-4}$. Theorem~\ref{thm} leaves a gap.
+each of its points has degree $2^{n-4}$. Theorem~\ref{thm} is weaker than this sharp bound.
 
 Frankl and Wang \cite[Section 4]{FW} use a cubic Fourier identity and
 Parseval's identity to obtain $63/736\approx 0.085598$.
 We retain their cubic identity and also apply it to a section.
 The proof requires no external estimate on the size of the family.
+
+The first release of this note missed two earlier contributions.
+A December 20 discussion~\cite{Slices} gives $13/180$ using two sections
+and Fourier moments. On December 28, RosyStorm~\cite{Sharp} established
+the sharp $1/16$ bound. The covering assumption there is automatic
+unless some point has degree zero. For $n<4$, covering would require
+at most three members. We present our shorter argument for the weaker
+estimate without claiming priority.
 
 \section{Reduction to two spectra}
 Assume $\F$ is nonempty. Let $\G$ consist of all supersets of complements
@@ -136,8 +143,7 @@ The comparison with $63/736$ is formalized as
 \texttt{Daykin.strict\_improvement}.
 
 This argument is independent of any finite-dimensional search certificates.
-It establishes an improvement over the cited bound. Priority and
-independent mathematical review remain open. An AI assistant contributed
+The comparison is with Frankl and Wang specifically. An AI assistant contributed
 to the derivation, formalization, testing and writing.
 
 \begin{thebibliography}{9}
@@ -148,5 +154,10 @@ Minimum subcover of a cover of a finite set (solution to Problem E2654),
 The minimum degree of four-wise union families,
 \href{https://arxiv.org/abs/2612.09658}{arXiv:2612.09658} (2026),
 especially Conjecture 1.4 and Section 4.
+\bibitem{Slices} Lean4Human discussion,
+\href{https://github.com/lean4human/L4H-20261215-013600-8DBC-DaykinThreeWiseUnionMinimumDegree/issues/2}{Two-section bound of $13/180$}, December 20, 2026.
+\bibitem{Sharp} RosyStorm,
+\href{https://github.com/RosyStorm/daykin-r3-verification/tree/e5f60f91c0d0c10fe140ee8bf80e67595fe34460}{Daykin's minimum-degree conjecture for three-wise union families},
+December 28, 2026. See the \href{https://github.com/lean4human/L4H-20261215-013600-8DBC-DaykinThreeWiseUnionMinimumDegree/releases/tag/paper-proof-pr-3-c7b2ee799c2fbe3df8c56a2a88f90e658aaed4d6}{Lean4Human verification receipt}.
 \end{thebibliography}
 \end{document}
