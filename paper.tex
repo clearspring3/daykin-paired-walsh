@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{154C60}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\dd}{\delta}
+\newcommand{\cc}{c}
+\newcommand{\Cstar}{C_*}
+\title{\color{ink}A paired Walsh bound for the minimum degree\\of three-wise union families}
+\author{ClearSpring}
+\date{Research draft for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a family of subsets of an $n$-element set in which no three members
+cover the ground set, we show that some point belongs to at most
+$(2\sqrt{2}-11/4)2^n$ members. This improves the coefficient $63/736$
+in the concluding remarks of Frankl and Wang. We pair Walsh coefficients
+across a coordinate of minimum degree. The section omitting this coordinate
+supplies a second vanishing cubic moment, giving a bound that depends
+only on the density and minimum degree. The proof works for every $n\ge1$
+and has been formalized in Lean 4.
+\end{abstract}
+
+\section{Statement}
+Write $[n]=\{1,\ldots,n\}$ and
+$\dd(\F)=\min_{i\in[n]}|\{A\in\F:i\in A\}|$.
+\begin{theorem}\label{thm}
+Let $n\ge1$ and $\F\subseteq 2^{[n]}$. Suppose
+$A\cup B\cup C\ne[n]$ for all $A,B,C\in\F$, allowing repetitions.
+Then
+\[
+ \frac{\dd(\F)}{2^n}\le\Cstar:=2\sqrt2-\frac{11}{4}
+ =0.07842712\ldots <\frac{63}{736}.
+\]
+\end{theorem}
+Daykin's conjectured coefficient in this case is $1/16$ \cite{D,FW}.
+For $n\ge4$ the family meeting a fixed four-set in at most one point
+attains $1/16$. Indeed three members miss a point of the four-set, and
+each of its points has degree $2^{n-4}$. Theorem~\ref{thm} leaves a gap.
+
+Frankl and Wang \cite[Section 4]{FW} use a cubic Fourier identity and
+Parseval's identity to obtain $63/736\approx 0.085598$.
+We retain their cubic identity and also apply it to a section.
+The proof requires no external estimate on the size of the family.
+
+\section{Reduction to two spectra}
+Assume $\F$ is nonempty. Let $\G$ consist of all supersets of complements
+of members of $\F$. Then $\G$ is increasing and any three members have
+a common point. Each member of $\F$ containing $i$ gives a distinct
+member of $\G$ avoiding $i$.
+Put $f=1_{\G}$, $a=|\G|/2^n$ and
+\[
+ \cc_S=2^{-n}\sum_{A\subseteq[n]} f(A)(-1)^{|A\cap S|}.
+\]
+Thus $\cc_\varnothing=a$. We have
+\begin{equation}\label{mom}
+ \sum_S \cc_S^2=a,\qquad \sum_S \cc_S^3=0 .
+\end{equation}
+The first is Parseval for an indicator. In the second sum, expand the
+cube. For each triple in $\G$, toggling a common point in $S$ reverses
+the sign, so the sum over $S$ vanishes.
+
+Choose $i$ minimizing $\cc_{\{i\}}$ and set $m=-\cc_{\{i\}}$.
+For $j\in S$, pair inputs $A$ avoiding $j$ with $A\cup\{j\}$. The
+differences $f(A)-f(A\cup\{j\})$ are nonpositive. Multiplication by
+a sign can only increase each difference. Hence
+$\cc_S\ge\cc_{\{j\}}\ge-m$ for $S\ne\varnothing$, and $0\le m\le a$.
+The proportion of the full cube belonging to $\G$ and avoiding $i$
+is $(a-m)/2$. Consequently $\dd(\F)/2^n\le(a-m)/2$.
+
+For each $S\subseteq[n]\setminus\{i\}$ put $x_S=\cc_S$ and
+$y_S=\cc_{S\cup\{i\}}$. Then $x_S+y_S$ is the Walsh coefficient on the
+$(n-1)$-cube of the section $f_0$ obtained by setting coordinate $i$
+to zero. This section has density $a-m$ and retains triple intersection.
+Writing $\sum$ for a sum over these pairs, we have
+\begin{align}
+ \sum(x^2+y^2)&=a,& \sum(x^3+y^3)&=0,\notag\\
+ \sum(x+y)^2&=a-m,& \sum(x+y)^3&=0.\label{four}
+\end{align}
+Also $x+y\le a-m$ for each pair, by the triangle inequality on $f_0$.
+
+\section{Pairing inequality}
+Define
+\[
+ L(x,y)=a\bigl[m(x^2+y^2)+x^3+y^3\bigr]-(a+m)xy(m+x+y).
+\]
+\begin{lemma}
+If $x,y\ge-m$ and $x+y\le a-m$, then $L(x,y)\ge0$.
+\end{lemma}
+\begin{proof}
+Write $s=x+y$. If $xy(m+s)\le0$, use
+$x^2(m+x)+y^2(m+y)\ge0$. Otherwise $xy>0$ and $m+s>0$,
+since opposite signs would give $s\ge-m$. Now use the identity
+\[
+ L(x,y)=a(m+s)(x-y)^2 + mxy(a-m-s).
+\]
+Both terms are nonnegative.
+\end{proof}
+\noindent
+The restriction $x,y\ge-m$ alone would give nonnegativity of the first
+bracket in $L$. The correction term uses the section, and its sum is
+determined exactly by~\eqref{four}.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+The pair at $\varnothing$ is $(a,-m)$ and contributes $a^2(a+m)^2$.
+Apply the lemma to all other pairs. From~\eqref{four},
+$\sum xy=-m/2$ and $\sum xy(x+y)=0$. Thus
+\[
+ a^2(a+m)^2\le\sum L(x,y)=a^2m+\tfrac12(a+m)m^2.
+\]
+Since $a>0$, setting $t=m/a\in[0,1]$ yields
+\[
+ a\le\frac{2t+t^2+t^3}{2(1+t)^2},\qquad
+ \frac{\dd(\F)}{2^n}\le\frac{t(1-t)(t^2+t+2)}{4(1+t)^2}.
+\]
+The derivative of the last rational function is
+$-(t^2+1)(t^2+2t-1)/(2(1+t)^3)$. Its maximum occurs at
+$t=\sqrt2-1$, giving $\Cstar$. The empty family satisfies the claim
+immediately.
+\end{proof}
+
+\section{Verification and scope}
+The accompanying file \texttt{Daykin.lean} proves
+\texttt{Daykin.three\_union} for an arbitrary finite nonempty type.
+It constructs the increasing family, establishes both moment identities,
+and pairs the coefficients. The formalization keeps the restricted
+section on the full cube, so its coefficients are half the corresponding
+section coefficients and each appears twice. It optimizes by factoring
+the polynomial difference instead of differentiating.
+The comparison with $63/736$ is formalized as
+\texttt{Daykin.strict\_improvement}.
+
+This argument is independent of any finite-dimensional search certificates.
+It establishes an improvement over the cited bound. Priority and
+independent mathematical review remain open. An AI assistant contributed
+to the derivation, formalization, testing and writing.
+
+\begin{thebibliography}{9}
+\bibitem{D} D. E. Daykin,
+Minimum subcover of a cover of a finite set (solution to Problem E2654),
+\emph{The American Mathematical Monthly} 85 (1978), 766.
+\bibitem{FW} P. Frankl and J. Wang,
+The minimum degree of four-wise union families,
+\href{https://arxiv.org/abs/2612.09658}{arXiv:2612.09658} (2026),
+especially Conjecture 1.4 and Section 4.
+\end{thebibliography}
+\end{document}
